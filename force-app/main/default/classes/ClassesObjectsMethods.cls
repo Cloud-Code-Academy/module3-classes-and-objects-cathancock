@@ -212,7 +212,8 @@ public with sharing class ClassesObjectsMethods {
      */
     public static Integer generateRandomNumber() {
         // Use Math class to generate number between 50 and 100
-        Integer randomNumber = Math.mod(Crypto.getRandomInteger(), 51) + 50;
+        Integer randomNumber = Math.abs(Crypto.getRandomInteger());
+        randomNumber = Math.mod(randomNumber, 51) + 50; // Math.mod() returns the remainder of a division operation. The range is 0-50, so we add 50 to shift it to 50-100.
         
         // Return the random integer
         return randomNumber; // Replace null with the variable you used to store the result
